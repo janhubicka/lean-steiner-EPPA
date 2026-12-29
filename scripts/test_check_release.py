@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -46,6 +47,45 @@ class InventoryTests(unittest.TestCase):
     def test_duplicate(self):
         with self.assertRaises(ValueError):
             self.parse("PROJECT_AXIOMS\tSteinerEPPA.A\ta\t\nPROJECT_UNAVAILABLE\tSteinerEPPA.A\ta\nPROJECT_AXIOMS_DONE\t1\t1\t2\n")
+
+class ManuscriptTests(unittest.TestCase):
+    revision = "a" * 40
+    source = (
+        r"\newcommand{\leanrepo}{https://github.com/janhubicka/lean-steiner-EPPA}" "\n"
+        r"\newcommand{\leancommit}{" + revision + "}\n"
+        r"\leaninterfaceat{SteinerEPPA/A.lean}{5}{A.theorem (relative)}" "\n"
+    )
+
+    def check(self, source, expected_revision=None):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "docs").mkdir()
+            (root / "docs/manuscript-markers.json").write_text(json.dumps({"markers": [{
+                "manuscript_line": 3, "status": "relative", "file": "SteinerEPPA/A.lean",
+                "line": 5, "label": "A.theorem (relative)"}]}))
+            path = root / "paper.tex"
+            path.write_text(source)
+            with patch.object(audit, "ROOT", root):
+                audit.check_manuscript(path, expected_revision)
+
+    def test_exact_marker_and_pin(self):
+        self.check(self.source, self.revision)
+
+    def test_stale_pin(self):
+        with self.assertRaises(ValueError):
+            self.check(self.source, "b" * 40)
+
+    def test_wrong_repository(self):
+        with self.assertRaises(ValueError):
+            self.check(self.source.replace("lean-steiner-EPPA", "other"))
+
+    def test_wrong_status(self):
+        with self.assertRaises(ValueError):
+            self.check(self.source.replace("leaninterfaceat", "leanverifiedat"))
+
+    def test_wrong_label(self):
+        with self.assertRaises(ValueError):
+            self.check(self.source.replace("A.theorem (relative)", "A.theorem"))
 
 if __name__ == "__main__":
     unittest.main()

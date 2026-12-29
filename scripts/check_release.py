@@ -145,37 +145,52 @@ def check_crosswalk(checked):
             if name not in checked:
                 raise ValueError(f"Manuscript-linked declaration not audited: {name}")
             names.add(name)
+        if entry["status"] not in {"verified", "relative"}:
+            raise ValueError(f"Unknown marker status: {entry['status']}")
         if (entry["status"] == "relative") != ("external_hypothesis" in entry):
             raise ValueError(f"Incorrect external-hypothesis metadata: {entry['anchor']}")
         if entry.get("external_hypothesis") and entry["external_hypothesis"] not in checked:
             raise ValueError("External hypothesis absent from checked interface declarations")
     print(f"PASS: {len(crosswalk['markers'])} manuscript markers covering {len(names)} distinct declarations")
 
-def check_manuscript(path):
+def check_manuscript(path, expected_revision=None):
     """Check the separately maintained TeX source when it is available."""
     crosswalk = json.loads((ROOT / "docs/manuscript-markers.json").read_text())
+    source = path.read_text()
+    repositories = re.findall(r"^\\newcommand\{\\leanrepo\}\{([^}]+)\}\s*$", source, re.M)
+    if repositories != ["https://github.com/janhubicka/lean-steiner-EPPA"]:
+        raise ValueError("Unexpected or ambiguous manuscript repository")
+    revisions = re.findall(r"^\\newcommand\{\\leancommit\}\{([^}]+)\}\s*$", source, re.M)
+    if len(revisions) != 1 or not re.fullmatch(r"[0-9a-f]{40}", revisions[0]):
+        raise ValueError("Manuscript must pin one full Git commit SHA")
+    if expected_revision is not None and revisions[0] != expected_revision:
+        raise ValueError(f"Manuscript pins {revisions[0]}, not {expected_revision}")
     actual = []
     pattern = re.compile(r"\\lean(verified|interface|partial)at\{([^}]+)\}\{(\d+)\}\{([^}]+)\}")
-    for lineno, line in enumerate(path.read_text().splitlines(), 1):
+    for lineno, line in enumerate(source.splitlines(), 1):
         for match in pattern.finditer(line):
-            status, file, anchor_line, _ = match.groups()
-            actual.append((lineno, "relative" if status == "interface" else status, file, int(anchor_line)))
-    expected = [(m["manuscript_line"], m["status"], m["file"], m["line"])
+            status, file, anchor_line, label = match.groups()
+            actual.append((lineno, "relative" if status == "interface" else status,
+                           file, int(anchor_line), label))
+    expected = [(m["manuscript_line"], m["status"], m["file"], m["line"], m["label"])
                 for m in crosswalk["markers"]]
     if actual != expected:
-        raise ValueError("The manuscript's validation markers differ from the checked crosswalk")
-    print(f"PASS: actual TeX source matches all {len(expected)} marker anchors")
+        raise ValueError("The manuscript's validation marker anchors, labels or statuses differ from the checked crosswalk")
+    print(f"PASS: actual TeX source matches all {len(expected)} marker anchors, labels and statuses; pin {revisions[0]}")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inventory", type=Path)
     parser.add_argument("--manuscript", type=Path)
+    parser.add_argument("--expected-revision", help="Full Lean Git commit SHA expected in the TeX source")
     args = parser.parse_args()
+    if args.expected_revision and not args.manuscript:
+        parser.error("--expected-revision requires --manuscript")
     check_sources()
     if args.inventory:
         check_crosswalk(read_inventory(args.inventory))
     if args.manuscript:
-        check_manuscript(args.manuscript)
+        check_manuscript(args.manuscript, args.expected_revision)
 
 if __name__ == "__main__":
     main()

@@ -3,7 +3,7 @@ import Lean
 
 /-! Audit-only entry point: use Lean's collectAxioms on every visible
 project-owned constant, not just on the hand-selected theorem endpoints.
-Adapted from the corresponding lean-BANANA release audit. -/
+Reports inaccessible generated declarations separately. -/
 
 open Lean Elab Command
 

@@ -5,6 +5,7 @@ Lean 4 formalization accompanying Sofia Brenner and Jan Hubička's
 
 **[Mathematical guide and validation scope](docs/FORMALIZATION.md)** ·
 [Manuscript-marker crosswalk](docs/manuscript-markers.json) ·
+[Wiki source](docs/wiki/README.md) ·
 [Software citation](CITATION.cff) · [Release checklist](docs/RELEASE_CHECKLIST.md)
 
 The two qualitative coherent EPPA theorems are kernel-checked without
@@ -48,7 +49,7 @@ reported separately.
 
 For the current release candidate, the clean local build, 1,545 visible
 project constants, 295 named checks, 29 manuscript markers (55 distinct
-declarations), 7 regression tests, and replay of all 37 project modules
+declarations), 12 regression tests, and replay of all 37 project modules
 passed. The 271 inaccessible generated constants are reported separately.
 The full fresh replay and exact-revision CI status are tracked in the
 [release checklist](docs/RELEASE_CHECKLIST.md).
@@ -69,7 +70,6 @@ Please cite the exact source revision. The intended versioned release is
 
 ## License
 
-[Apache License, Version 2.0](LICENSE), matching
-[lean-BANANA](https://github.com/janhubicka/lean-BANANA).
+[Apache License, Version 2.0](LICENSE).
 This license applies to the Lean software repository, not to the separate
 article or its eventual arXiv license.
