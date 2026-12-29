@@ -243,6 +243,14 @@ def CoherentEPPA : Prop :=
       (extend : ∀ D E : M.ClosedCode, M.PartialAuto D E → Permutation β),
     M.IsCoherentWitness N e extend
 
+/-- The concrete witness construction, independent of how the balanced
+closed-set list was obtained. -/
+theorem Prepared.coherentWitness (d : M.Prepared) :
+    M.IsCoherentWitness (FamilyPoint.system d.B) d.embed (fun _ _ p => d.extend p) :=
+  ⟨d.finite_witness,d.embed_injective,d.embed_edge_iff,d.embed_closed,
+    fun _ _ p => d.extend_edge_iff p,fun _ _ p => d.extend_on p,
+    fun _ _ _ p q => d.extend_coherent p q,fun _ _ p q h => d.extend_congr p q h⟩
+
 /-- Main theorem of the paper for nonempty finite partial Steiner systems.
 The witness is exactly the three-cover construction over the ordinary
 parity valuation extension of the balanced closed-set support family. -/
@@ -254,9 +262,7 @@ theorem coherent_eppa_nonempty (ground : List α) (hAll : ∀ x, x ∈ ground) (
   obtain ⟨L, hL, hbal⟩ := M.exists_balanced_closed_list G hG
   let d : M.Prepared := ⟨G, FiniteSets.dedup_nodup ground, hG, x₀, L, hL, hbal⟩
   exact ⟨FamilyPoint d.B, FamilyPoint.system d.B, d.embed, fun _ _ p => d.extend p,
-    d.finite_witness, d.embed_injective, d.embed_edge_iff, d.embed_closed,
-    fun _ _ p => d.extend_edge_iff p, fun _ _ p => d.extend_on p,
-    fun _ _ _ p q => d.extend_coherent p q, fun _ _ p q h => d.extend_congr p q h⟩
+    d.coherentWitness⟩
 
 /-- The empty system has the empty witness. -/
 theorem coherent_eppa_empty (h : ¬ Nonempty α) : M.CoherentEPPA := by

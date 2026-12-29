@@ -27,6 +27,20 @@ theorem forward_injective (p : Permutation α) : Function.Injective p.forward :=
 
 theorem backward_injective (p : Permutation α) : Function.Injective p.backward := p.symm.forward_injective
 
+/-- A permutation is determined by its forward map. -/
+@[ext] theorem ext (p q : Permutation α) (h : ∀ x, p.forward x = q.forward x) : p = q := by
+  have hf := funext h
+  have hb : p.backward = q.backward := by
+    funext x
+    have H := h (p.backward x)
+    rw [p.rightInv] at H
+    exact (q.leftInv (p.backward x)).symm.trans (congrArg q.backward H).symm
+  cases p
+  cases q
+  cases hf
+  cases hb
+  rfl
+
 theorem map_ground_perm (p : Permutation α) (ground : List α)
     (hn : ground.Nodup) (hAll : ∀ a, a ∈ ground) : (ground.map p.forward).Perm ground := by
   have hn' : (ground.map p.forward).Nodup :=

@@ -102,9 +102,7 @@ theorem supportMap_comp (p : M.PartialAuto D E) (q : M.PartialAuto E H) :
   have hb : ((q.comp p).supportMap ground hn hAll L hbal).backward =
       ((q.supportMap ground hn hAll L hbal).comp (p.supportMap ground hn hAll L hbal)).backward := by
     exact funext (q.symm.traceMatch_comp ground hn hAll L hbal p.symm)
-  generalize he : (q.comp p).supportMap ground hn hAll L hbal = a at hf hb ⊢
-  generalize he' : (q.supportMap ground hn hAll L hbal).comp (p.supportMap ground hn hAll L hbal) = b at hf hb ⊢
-  cases a; cases b; cases hf; cases hb; rfl
+  exact Matching.PartialMap.ext _ _ hf hb
 
 /-- The matching sends the supports on a closed domain to the corresponding
 supports on the range, and gives a partial isomorphism of the ordinary
@@ -171,9 +169,7 @@ theorem supportMap_congr (p q : M.PartialAuto D E)
   have hb : (p.supportMap ground hn hAll L hbal).backward =
       (q.supportMap ground hn hAll L hbal).backward :=
     funext (p.symm.traceMatch_congr ground hn hAll L hbal q.symm (p.backward_congr q h))
-  generalize he : p.supportMap ground hn hAll L hbal = a at hf hb ⊢
-  generalize he' : q.supportMap ground hn hAll L hbal = b at hf hb ⊢
-  cases a; cases b; cases hf; cases hb; rfl
+  exact Matching.PartialMap.ext _ _ hf hb
 
 
 end PartialAuto

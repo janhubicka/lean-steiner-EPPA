@@ -361,11 +361,12 @@ theorem ordinary_uniform_coherent_eppa_with_size (ground : List α) (k : Nat) (h
       (∀ P Q p, PartialIso ground k E p →
         (∀ X, B (image (extend P Q p).forward X) ↔ B X) ∧
         (∀ i, P i = true → (extend P Q p).forward (embed i) = embed (p.forward i))) ∧
-      (∀ P Q R p q j, (extend P R (q.comp p)).forward j = (extend Q R q).forward ((extend P Q p).forward j)) := by
+      (∀ P Q R p q j, (extend P R (q.comp p)).forward j = (extend Q R q).forward ((extend P Q p).forward j)) ∧
+      (∀ P Q p q, (∀ i, P i = true → p.forward i = q.forward i) → extend P Q p = extend P Q q) := by
   refine ⟨Vertex (incidence ground k), EdgeFamily (incidence ground k) ground E,
     baseVertex (incidence ground k), (fun P Q p => uniformExtension ground k hn hAll E p), ?_,
     ordinary_edge_cardinality ground k E hn hAll hk,
-    baseVertex_injective _, ?_, ?_, ?_, ?_⟩
+    baseVertex_injective _, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨vertexEnum (incidence ground k) ground (candidateEnum ground k),
       vertexEnum_complete _ _ _ hAll (candidateEnum_complete ground k hAll)⟩
   · intro X hX
@@ -379,6 +380,8 @@ theorem ordinary_uniform_coherent_eppa_with_size (ground : List α) (k : Nat) (h
       uniformExtension_extends ground k hn hAll E p⟩
   · intro P Q R p q j
     exact uniformExtension_coherent ground k hn hAll E p q j
+  · intro P Q p q h
+    exact uniformExtension_congr ground k hn hAll E p q h
 
 end SteinerEPPA.Parity
 
@@ -390,6 +393,18 @@ variable {α : Type u} (M : System α)
 noncomputable def canonicalPrepared (ground : List α) (hn : ground.Nodup)
     (hAll : ∀ x, x ∈ ground) (x₀ : α) : M.Prepared :=
   ⟨ground,hn,hAll,x₀,M.balancedList ground,M.balancedList_all ground hAll,M.balancedList_equal ground hAll⟩
+
+/-- The actual canonical partial witness, including its exact order
+and its coherent extension structure in one statement. -/
+theorem canonical_partial_witness_with_size (ground : List α) (hn : ground.Nodup)
+    (hAll : ∀ x, x ∈ ground) (x₀ : α) :
+    let d := M.canonicalPrepared ground hn hAll x₀
+    let m := d.closedList.length
+    M.IsCoherentWitness (FamilyPoint.system d.B) d.embed (fun _ _ p => d.extend p) ∧
+      ∃ L : List (FamilyPoint d.B), L.Nodup ∧ (∀ X, X ∈ L) ∧
+        L.length = SizeArithmetic.choose m d.k * 2^(d.k*SizeArithmetic.choose (m-1) (d.k-1)-1) := by
+  let d := M.canonicalPrepared ground hn hAll x₀
+  exact ⟨d.coherentWitness,d.ordinaryWitness_cardinality⟩
 
 theorem canonical_ordinary_bound (ground : List α) (hn : ground.Nodup)
     (hAll : ∀ x, x ∈ ground) (x₀ : α) :

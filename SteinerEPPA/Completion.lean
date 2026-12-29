@@ -18,17 +18,11 @@ def comp (q p : M.Automorphism) : M.Automorphism where
   edge_iff := fun x y z => (q.edge_iff _ _ _).trans (p.edge_iff x y z)
 
 theorem ext (p q : M.Automorphism) (h : ∀ x, p.forward x = q.forward x) : p = q := by
-  have hf := funext h
-  have hb : p.backward = q.backward := by
-    funext x
-    have H := h (p.backward x)
-    rw [p.rightInv] at H
-    exact (q.leftInv (p.backward x)).symm.trans (congrArg q.backward H).symm
-  cases p with
-  | mk p hp =>
-    cases q with
-    | mk q hq =>
-      cases p; cases q; cases hf; cases hb; rfl
+  have hp := Permutation.ext p.toPermutation q.toPermutation h
+  cases p
+  cases q
+  cases hp
+  rfl
 
 end Automorphism
 
@@ -61,15 +55,21 @@ theorem complete_image_closed {β : Type v} (N : System β) (e : α → β)
   obtain ⟨z, hz⟩ := hM x y hxy
   exact ⟨z, N.unique h ((hE x y z).2 hz)⟩
 
-/-- The entire deduction of complete coherent EPPA from the main theorem
-and Cameron's equivariant completion interface. The existence of such
-completions is the external mathematical input. -/
-theorem complete_coherent_eppa_of_completion (ground : List α) (hAll : ∀ x, x ∈ ground)
-    (hM : M.Complete)
-    (hCam : ∀ (β : Type) (N : System β), (∃ L : List β, ∀ b, b ∈ L) → N.HasEquivariantCompletion) :
-    M.CompleteCoherentEPPA := by
-  obtain ⟨β, N, e, ext, hfin, hinj, hedge, _, hauto, hon, hcoh, hcongr⟩ := M.coherent_eppa ground hAll
-  obtain ⟨γ, P, j, s, hfinP, hcP, hj, hjedge, hson, hscomp⟩ := hCam β N hfin
+/-- Transport a coherent witness along an induced embedding equipped
+with a multiplicative automorphism extension. The proof is shared by
+the ordinary and the order-sensitive completion theorems. -/
+theorem witness_transport {β γ : Type} (N : System β) (P : System γ)
+    (e : α → β) (j : β → γ)
+    (ext : ∀ D E : M.ClosedCode, M.PartialAuto D E → Permutation β)
+    (hM : M.Complete) (hW : M.IsCoherentWitness N e ext)
+    (s : N.Automorphism → P.Automorphism)
+    (hfinP : ∃ L : List γ, ∀ b, b ∈ L) (hj : Function.Injective j)
+    (hjedge : ∀ x y z, P.edge (j x) (j y) (j z) ↔ N.edge x y z)
+    (hson : ∀ g x, (s g).forward (j x) = j (g.forward x))
+    (hscomp : ∀ g h, s (h.comp g) = (s h).comp (s g)) :
+    ∃ ex : ∀ D E : M.ClosedCode, M.PartialAuto D E → Permutation γ,
+      M.IsCoherentWitness P (j ∘ e) ex := by
+  obtain ⟨_,hinj,hedge,_,hauto,hon,hcoh,hcongr⟩ := hW
   let g (D E : M.ClosedCode) (p : M.PartialAuto D E) : N.Automorphism :=
     ⟨ext D E p, hauto D E p⟩
   let ex (D E : M.ClosedCode) (p : M.PartialAuto D E) : Permutation γ :=
@@ -77,7 +77,7 @@ theorem complete_coherent_eppa_of_completion (ground : List α) (hAll : ∀ x, x
   have hE (x y z : α) : P.edge (j (e x)) (j (e y)) (j (e z)) ↔ M.edge x y z :=
     (hjedge (e x) (e y) (e z)).trans (hedge x y z)
   have he : Function.Injective (j ∘ e) := fun _ _ h => hinj (hj h)
-  refine ⟨γ, P, j ∘ e, ex, hcP, hfinP, he, hE, M.complete_image_closed P (j ∘ e) hM hE, ?_, ?_, ?_, ?_⟩
+  refine ⟨ex, hfinP, he, hE, M.complete_image_closed P (j ∘ e) hM hE, ?_, ?_, ?_, ?_⟩
   · intro D E p x y z
     exact (s (g D E p)).edge_iff x y z
   · intro D E p x hx
@@ -93,5 +93,17 @@ theorem complete_coherent_eppa_of_completion (ground : List α) (hAll : ∀ x, x
     have heq : g D E p = g D E q := Automorphism.ext _ _ (hcongr D E p q h)
     change (s (g D E p)).forward b = (s (g D E q)).forward b
     rw [heq]
+
+/-- The entire deduction of complete coherent EPPA from the main theorem
+and Cameron's equivariant completion interface. The existence of such
+completions is the external mathematical input. -/
+theorem complete_coherent_eppa_of_completion (ground : List α) (hAll : ∀ x, x ∈ ground)
+    (hM : M.Complete)
+    (hCam : ∀ (β : Type) (N : System β), (∃ L : List β, ∀ b, b ∈ L) → N.HasEquivariantCompletion) :
+    M.CompleteCoherentEPPA := by
+  obtain ⟨β,N,e,ext,hW⟩ := M.coherent_eppa ground hAll
+  obtain ⟨γ,P,j,s,hfinP,hcP,hj,hjedge,hson,hscomp⟩ := hCam β N hW.1
+  obtain ⟨ex,hW'⟩ := M.witness_transport N P e j ext hM hW s hfinP hj hjedge hson hscomp
+  exact ⟨γ,P,j ∘ e,ex,hcP,hW'⟩
 
 end SteinerEPPA.System

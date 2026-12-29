@@ -1,0 +1,327 @@
+{
+  "manuscript": "https://github.com/janhubicka/Otto-simplified/blob/main/steiner-parity.tex",
+  "markers": [
+    {
+      "manuscript_line": 117,
+      "status": "verified",
+      "file": "SteinerEPPA/SteinerWitness.lean",
+      "line": 282,
+      "anchor": "SteinerEPPA.System.coherent_eppa",
+      "declarations": [
+        "SteinerEPPA.System.coherent_eppa",
+        "SteinerEPPA.System.Prepared.coherentWitness",
+        "SteinerEPPA.System.canonical_partial_witness_with_size",
+        "SteinerEPPA.System.PartialAuto.ofSubtype"
+      ]
+    },
+    {
+      "manuscript_line": 180,
+      "status": "verified",
+      "file": "SteinerEPPA/ValuationCount.lean",
+      "line": 351,
+      "anchor": "SteinerEPPA.Parity.ordinary_uniform_coherent_eppa_with_size",
+      "declarations": [
+        "SteinerEPPA.Parity.ordinary_uniform_coherent_eppa_with_size",
+        "SteinerEPPA.Parity.uniformExtension_congr",
+        "SteinerEPPA.Parity.uniformExtension_coherent",
+        "SteinerEPPA.Parity.ordinary_edge_cardinality",
+        "SteinerEPPA.Matching.PartialMap.ofSubtype",
+        "SteinerEPPA.Matching.PartialMap.ofSubtype_on"
+      ]
+    },
+    {
+      "manuscript_line": 203,
+      "status": "verified",
+      "file": "SteinerEPPA/Family.lean",
+      "line": 42,
+      "anchor": "SteinerEPPA.FamilyPoint.edge_unique",
+      "declarations": [
+        "SteinerEPPA.FamilyPoint.edge_unique"
+      ]
+    },
+    {
+      "manuscript_line": 210,
+      "status": "verified",
+      "file": "SteinerEPPA/FiniteSets.lean",
+      "line": 148,
+      "anchor": "SteinerEPPA.System.exists_balanced_closed_list",
+      "declarations": [
+        "SteinerEPPA.System.exists_balanced_closed_list",
+        "SteinerEPPA.System.closedList_intersection",
+        "SteinerEPPA.System.balancedList_all",
+        "SteinerEPPA.System.balancedList_equal"
+      ]
+    },
+    {
+      "manuscript_line": 217,
+      "status": "verified",
+      "file": "SteinerEPPA/FiniteSets.lean",
+      "line": 216,
+      "anchor": "SteinerEPPA.System.supportCount_eq",
+      "declarations": [
+        "SteinerEPPA.System.supportCount_eq",
+        "SteinerEPPA.System.supportCount_pos"
+      ]
+    },
+    {
+      "manuscript_line": 223,
+      "status": "verified",
+      "file": "SteinerEPPA/Supports.lean",
+      "line": 19,
+      "anchor": "SteinerEPPA.System.support_subset_iff_closure",
+      "declarations": [
+        "SteinerEPPA.System.support_subset_iff_closure"
+      ]
+    },
+    {
+      "manuscript_line": 225,
+      "status": "verified",
+      "file": "SteinerEPPA/Supports.lean",
+      "line": 43,
+      "anchor": "SteinerEPPA.System.support_nonempty",
+      "declarations": [
+        "SteinerEPPA.System.support_nonempty",
+        "SteinerEPPA.System.support_injective"
+      ]
+    },
+    {
+      "manuscript_line": 242,
+      "status": "verified",
+      "file": "SteinerEPPA/Basic.lean",
+      "line": 74,
+      "anchor": "SteinerEPPA.System.closure_pair",
+      "declarations": [
+        "SteinerEPPA.System.closure_pair"
+      ]
+    },
+    {
+      "manuscript_line": 243,
+      "status": "verified",
+      "file": "SteinerEPPA/SteinerWitness.lean",
+      "line": 141,
+      "anchor": "SteinerEPPA.System.Prepared.embed_edge_iff",
+      "declarations": [
+        "SteinerEPPA.System.Prepared.embed_edge_iff",
+        "SteinerEPPA.System.Prepared.embed_closed"
+      ]
+    },
+    {
+      "manuscript_line": 252,
+      "status": "verified",
+      "file": "SteinerEPPA/TraceTransport.lean",
+      "line": 208,
+      "anchor": "SteinerEPPA.System.PartialAuto.trace_class_count",
+      "declarations": [
+        "SteinerEPPA.System.PartialAuto.trace_class_count"
+      ]
+    },
+    {
+      "manuscript_line": 261,
+      "status": "verified",
+      "file": "SteinerEPPA/SteinerWitness.lean",
+      "line": 205,
+      "anchor": "SteinerEPPA.System.Prepared.extend_coherent",
+      "declarations": [
+        "SteinerEPPA.System.Prepared.extend_coherent",
+        "SteinerEPPA.System.Prepared.extend_congr"
+      ]
+    },
+    {
+      "manuscript_line": 452,
+      "status": "verified",
+      "file": "SteinerEPPA/SizeArithmetic.lean",
+      "line": 216,
+      "anchor": "SteinerEPPA.SizeArithmetic.balancedList_factorial_sum_bound",
+      "declarations": [
+        "SteinerEPPA.SizeArithmetic.balancedList_factorial_sum_bound"
+      ]
+    },
+    {
+      "manuscript_line": 458,
+      "status": "verified",
+      "file": "SteinerEPPA/Bounds.lean",
+      "line": 20,
+      "anchor": "SteinerEPPA.System.closed_growth",
+      "declarations": [
+        "SteinerEPPA.System.closed_growth"
+      ]
+    },
+    {
+      "manuscript_line": 475,
+      "status": "verified",
+      "file": "SteinerEPPA/ListBounds.lean",
+      "line": 550,
+      "anchor": "SteinerEPPA.System.balancedList_complete_bound",
+      "declarations": [
+        "SteinerEPPA.System.balancedList_complete_bound"
+      ]
+    },
+    {
+      "manuscript_line": 488,
+      "status": "verified",
+      "file": "SteinerEPPA/ValuationCount.lean",
+      "line": 409,
+      "anchor": "SteinerEPPA.System.canonical_ordinary_bound",
+      "declarations": [
+        "SteinerEPPA.System.canonical_ordinary_bound",
+        "SteinerEPPA.System.canonical_ordinary_complete_bound",
+        "SteinerEPPA.System.canonical_partial_witness_with_size"
+      ]
+    },
+    {
+      "manuscript_line": 501,
+      "status": "verified",
+      "file": "SteinerEPPA/Cameron.lean",
+      "line": 572,
+      "anchor": "SteinerEPPA.Cameron.complete_coherent_eppa",
+      "declarations": [
+        "SteinerEPPA.Cameron.complete_coherent_eppa"
+      ]
+    },
+    {
+      "manuscript_line": 518,
+      "status": "verified",
+      "file": "SteinerEPPA/Cameron.lean",
+      "line": 566,
+      "anchor": "SteinerEPPA.Cameron.equivariant_completion",
+      "declarations": [
+        "SteinerEPPA.Cameron.equivariant_completion",
+        "SteinerEPPA.Cameron.complete_coherent_eppa"
+      ]
+    },
+    {
+      "manuscript_line": 550,
+      "status": "relative",
+      "file": "SteinerEPPA/CameronOrders.lean",
+      "line": 346,
+      "anchor": "SteinerEPPA.System.witness_large_order_of_DoyenWilson",
+      "declarations": [
+        "SteinerEPPA.System.witness_large_order_of_DoyenWilson",
+        "SteinerEPPA.CameronOrders.cameron_large_orders",
+        "SteinerEPPA.CameronOrders.lemma3",
+        "SteinerEPPA.System.witness_transport"
+      ],
+      "external_hypothesis": "SteinerEPPA.CameronOrders.DoyenWilson"
+    },
+    {
+      "manuscript_line": 576,
+      "status": "verified",
+      "file": "SteinerEPPA/Pasch.lean",
+      "line": 34,
+      "anchor": "SteinerEPPA.Pasch.pair_coverage",
+      "declarations": [
+        "SteinerEPPA.Pasch.pair_coverage",
+        "SteinerEPPA.Pasch.new_unique"
+      ]
+    },
+    {
+      "manuscript_line": 610,
+      "status": "relative",
+      "file": "SteinerEPPA/CameronOrders.lean",
+      "line": 394,
+      "anchor": "SteinerEPPA.System.canonical_complete_sizes_of_DoyenWilson",
+      "declarations": [
+        "SteinerEPPA.System.canonical_complete_sizes_of_DoyenWilson",
+        "SteinerEPPA.System.canonical_smaller_complete_order"
+      ],
+      "external_hypothesis": "SteinerEPPA.CameronOrders.DoyenWilson"
+    },
+    {
+      "manuscript_line": 615,
+      "status": "verified",
+      "file": "SteinerEPPA/Cardinality.lean",
+      "line": 306,
+      "anchor": "SteinerEPPA.System.Prepared.smallSystem_binomial_order_bound",
+      "declarations": [
+        "SteinerEPPA.System.Prepared.smallSystem_binomial_order_bound"
+      ]
+    },
+    {
+      "manuscript_line": 631,
+      "status": "verified",
+      "file": "SteinerEPPA/UnionTags.lean",
+      "line": 180,
+      "anchor": "SteinerEPPA.Parity.triple_tag_identifies",
+      "declarations": [
+        "SteinerEPPA.Parity.triple_tag_identifies",
+        "SteinerEPPA.Parity.triple_tag_ne_empty"
+      ]
+    },
+    {
+      "manuscript_line": 638,
+      "status": "verified",
+      "file": "SteinerEPPA/CodeAction.lean",
+      "line": 173,
+      "anchor": "SteinerEPPA.Parity.codeExtension_add",
+      "declarations": [
+        "SteinerEPPA.Parity.codeExtension_add",
+        "SteinerEPPA.Parity.codeExtension_encode",
+        "SteinerEPPA.Parity.codeExtension_empty",
+        "SteinerEPPA.Parity.uniformCodeExtension_coherent"
+      ]
+    },
+    {
+      "manuscript_line": 659,
+      "status": "verified",
+      "file": "SteinerEPPA/TaggedProduct.lean",
+      "line": 196,
+      "anchor": "SteinerEPPA.TaggedProduct.Data.outer_edge",
+      "declarations": [
+        "SteinerEPPA.TaggedProduct.Data.outer_edge",
+        "SteinerEPPA.TaggedProduct.Data.inner_edge"
+      ]
+    },
+    {
+      "manuscript_line": 667,
+      "status": "verified",
+      "file": "SteinerEPPA/TaggedPasch.lean",
+      "line": 209,
+      "anchor": "SteinerEPPA.TaggedProduct.Data.blocks_compatible",
+      "declarations": [
+        "SteinerEPPA.TaggedProduct.Data.blocks_compatible"
+      ]
+    },
+    {
+      "manuscript_line": 677,
+      "status": "verified",
+      "file": "SteinerEPPA/SmallCompletion.lean",
+      "line": 224,
+      "anchor": "SteinerEPPA.System.Prepared.smaller_witness",
+      "declarations": [
+        "SteinerEPPA.System.Prepared.smaller_witness"
+      ]
+    },
+    {
+      "manuscript_line": 684,
+      "status": "verified",
+      "file": "SteinerEPPA/WitnessBounds.lean",
+      "line": 188,
+      "anchor": "SteinerEPPA.System.balancedList_support_majority",
+      "declarations": [
+        "SteinerEPPA.System.balancedList_support_majority"
+      ]
+    },
+    {
+      "manuscript_line": 691,
+      "status": "verified",
+      "file": "SteinerEPPA/CameronOrders.lean",
+      "line": 376,
+      "anchor": "SteinerEPPA.System.canonical_smaller_complete_order",
+      "declarations": [
+        "SteinerEPPA.System.canonical_smaller_complete_order"
+      ]
+    },
+    {
+      "manuscript_line": 698,
+      "status": "relative",
+      "file": "SteinerEPPA/CameronOrders.lean",
+      "line": 363,
+      "anchor": "SteinerEPPA.System.canonical_readable_large_orders_of_DoyenWilson",
+      "declarations": [
+        "SteinerEPPA.System.canonical_readable_large_orders_of_DoyenWilson",
+        "SteinerEPPA.System.canonical_readable_complete_order"
+      ],
+      "external_hypothesis": "SteinerEPPA.CameronOrders.DoyenWilson"
+    }
+  ]
+}

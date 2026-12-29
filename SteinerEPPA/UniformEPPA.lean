@@ -66,6 +66,16 @@ theorem uniformExtension_coherent (ground : List α) (k : Nat) (hn : ground.Nodu
   rw [Matching.extendPermutation_comp, candidateRelabel_comp]
   exact extension_coherent _ E P Q R _ _ a
 
+/-- The extension is a function of the genuine partial map, independent
+of both arbitrary totalisations outside the domain. -/
+theorem uniformExtension_congr (ground : List α) (k : Nat) (hn : ground.Nodup)
+    (hAll : ∀ i, i ∈ ground) (E : Candidate ground k → Bool)
+    {P Q : α → Bool} (p q : Matching.PartialMap P Q)
+    (h : ∀ i, P i = true → p.forward i = q.forward i) :
+    uniformExtension ground k hn hAll E p = uniformExtension ground k hn hAll E q := by
+  unfold uniformExtension
+  rw [Matching.extendPermutation_congr ground hn hAll p q h]
+
 /-- The qualitative existence assertion of the ordinary hypergraph lemma.
 The exact size formula is deliberately not included in this theorem. A
 finite uniform family of predicate sets, with a coherent choice of extensions,
@@ -80,10 +90,11 @@ theorem ordinary_uniform_coherent_eppa (ground : List α) (k : Nat) (hn : ground
       (∀ P Q p, PartialIso ground k E p →
         (∀ X, B (image (extend P Q p).forward X) ↔ B X) ∧
         (∀ i, P i = true → (extend P Q p).forward (embed i) = embed (p.forward i))) ∧
-      (∀ P Q R p q j, (extend P R (q.comp p)).forward j = (extend Q R q).forward ((extend P Q p).forward j)) := by
+      (∀ P Q R p q j, (extend P R (q.comp p)).forward j = (extend Q R q).forward ((extend P Q p).forward j)) ∧
+      (∀ P Q p q, (∀ i, P i = true → p.forward i = q.forward i) → extend P Q p = extend P Q q) := by
   refine ⟨Vertex (incidence ground k), EdgeFamily (incidence ground k) ground E,
     baseVertex (incidence ground k), (fun P Q p => uniformExtension ground k hn hAll E p), ?_,
-    baseVertex_injective _, ?_, ?_, ?_, ?_⟩
+    baseVertex_injective _, ?_, ?_, ?_, ?_, ?_⟩
   · exact ⟨vertexEnum (incidence ground k) ground (candidateEnum ground k),
       vertexEnum_complete _ _ _ hAll (candidateEnum_complete ground k hAll)⟩
   · intro X hX
@@ -97,5 +108,7 @@ theorem ordinary_uniform_coherent_eppa (ground : List α) (k : Nat) (hn : ground
       uniformExtension_extends ground k hn hAll E p⟩
   · intro P Q R p q j
     exact uniformExtension_coherent ground k hn hAll E p q j
+  · intro P Q p q h
+    exact uniformExtension_congr ground k hn hAll E p q h
 
 end SteinerEPPA.Parity

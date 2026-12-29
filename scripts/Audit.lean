@@ -285,3 +285,13 @@ import SteinerEPPA
 #print axioms SteinerEPPA.System.canonical_smaller_complete_order
 #print axioms SteinerEPPA.System.canonical_complete_sizes_of_DoyenWilson
 #print axioms SteinerEPPA.System.canonical_readable_complete_order
+#print axioms SteinerEPPA.Permutation.ext
+#print axioms SteinerEPPA.Matching.PartialMap.ext
+#print axioms SteinerEPPA.Matching.extendPermutation_congr
+#print axioms SteinerEPPA.Parity.uniformExtension_congr
+#print axioms SteinerEPPA.System.Prepared.coherentWitness
+#print axioms SteinerEPPA.System.canonical_partial_witness_with_size
+#print axioms SteinerEPPA.System.witness_transport
+#print axioms SteinerEPPA.Matching.PartialMap.ofSubtype
+#print axioms SteinerEPPA.Matching.PartialMap.ofSubtype_on
+#print axioms SteinerEPPA.System.PartialAuto.ofSubtype

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and the exact version of this Lean formalization when using this work."
+title: "lean-steiner-EPPA: Lean formalization of coherent EPPA for Steiner triple systems"
+type: software
+version: arxiv-v1
+authors:
+  - family-names: Hubička
+    given-names: Jan
+repository-code: "https://github.com/janhubicka/lean-steiner-EPPA"
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  title: "Coherent EPPA for partial and complete Steiner triple systems"
+  authors:
+    - family-names: Brenner
+      given-names: Sofia
+    - family-names: Hubička
+      given-names: Jan

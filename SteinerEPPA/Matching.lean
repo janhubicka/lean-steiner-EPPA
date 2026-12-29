@@ -67,11 +67,37 @@ def comp (q : PartialMap Q R) (p : PartialMap P Q) : PartialMap P R where
   leftInv := fun i h => by rw [q.leftInv _ (p.maps i h), p.leftInv i h]
   rightInv := fun i h => by rw [p.rightInv _ (q.mapsBack i h), q.rightInv i h]
 
+/-- Extensionality of the two total representatives (not just the domain). -/
+theorem ext (p q : PartialMap P Q) (hf : p.forward = q.forward)
+    (hb : p.backward = q.backward) : p = q := by
+  cases p; cases q; cases hf; cases hb; rfl
+
 theorem injectiveOn (p : PartialMap P Q) (a b : α) (ha : P a = true) (hb : P b = true)
     (he : p.forward a = p.forward b) : a = b := by
   rw [← p.leftInv a ha, ← p.leftInv b hb, he]
 
 end PartialMap
+
+/-- An intrinsic bijection between the domain and range subtypes always
+has a total representative in the native partial-map interface. Outside
+the respective domains the total functions are the identity. -/
+def PartialMap.ofSubtype {P Q : α → Bool}
+    (f : {i // P i = true} → {i // Q i = true})
+    (g : {i // Q i = true} → {i // P i = true})
+    (hl : ∀ i, g (f i) = i) (hr : ∀ i, f (g i) = i) : PartialMap P Q where
+  forward i := if h : P i = true then (f ⟨i,h⟩).val else i
+  backward i := if h : Q i = true then (g ⟨i,h⟩).val else i
+  maps i hi := by simp [hi,(f ⟨i,hi⟩).property]
+  mapsBack i hi := by simp [hi,(g ⟨i,hi⟩).property]
+  leftInv i hi := by simp [hi,(f ⟨i,hi⟩).property,hl]
+  rightInv i hi := by simp [hi,(g ⟨i,hi⟩).property,hr]
+
+theorem PartialMap.ofSubtype_on {P Q : α → Bool}
+    (f : {i // P i = true} → {i // Q i = true})
+    (g : {i // Q i = true} → {i // P i = true})
+    (hl : ∀ i, g (f i) = i) (hr : ∀ i, f (g i) = i) (i : α) (hi : P i = true) :
+    (PartialMap.ofSubtype f g hl hr).forward i = (f ⟨i,hi⟩).val := by
+  simp [PartialMap.ofSubtype,hi]
 
 theorem nodup_map_on (L : List α) (f : α → α) (hn : L.Nodup)
     (h : ∀ a ∈ L, ∀ b ∈ L, f a = f b → a = b) : (L.map f).Nodup := by
@@ -195,15 +221,23 @@ theorem extendPermutation_comp (ground : List α) (hn : ground.Nodup) (hAll : �
     {P Q R : α → Bool} (p : PartialMap P Q) (q : PartialMap Q R) :
     extendPermutation ground hn hAll (q.comp p) =
       (extendPermutation ground hn hAll q).comp (extendPermutation ground hn hAll p) := by
-  have hf : (extendPermutation ground hn hAll (q.comp p)).forward =
-      ((extendPermutation ground hn hAll q).comp (extendPermutation ground hn hAll p)).forward :=
-    funext (extendMap_comp ground hn hAll p q)
-  have hb : (extendPermutation ground hn hAll (q.comp p)).backward =
-      ((extendPermutation ground hn hAll q).comp (extendPermutation ground hn hAll p)).backward :=
-    funext (extendMap_comp ground hn hAll q.symm p.symm)
-  generalize he : extendPermutation ground hn hAll (q.comp p) = a at hf hb ⊢
-  generalize he' : (extendPermutation ground hn hAll q).comp (extendPermutation ground hn hAll p) = b at hf hb ⊢
-  cases a; cases b; cases hf; cases hb; rfl
+  exact Permutation.ext _ _ (extendMap_comp ground hn hAll p q)
+
+/-- The chosen permutation depends only on the map on its actual domain. -/
+theorem extendPermutation_congr (ground : List α) (hn : ground.Nodup)
+    (hAll : ∀ i, i ∈ ground) {P Q : α → Bool} (p q : PartialMap P Q)
+    (h : ∀ i, P i = true → p.forward i = q.forward i) :
+    extendPermutation ground hn hAll p = extendPermutation ground hn hAll q := by
+  apply Permutation.ext
+  intro i
+  cases hi : P i with
+  | true =>
+    change extendMap ground hn hAll p i = extendMap ground hn hAll q i
+    rw [extendMap_on ground hn hAll p i hi,extendMap_on ground hn hAll q i hi,h i hi]
+  | false =>
+    change extendMap ground hn hAll p i = extendMap ground hn hAll q i
+    rw [extendMap_off ground hn hAll p i hi,extendMap_off ground hn hAll q i hi]
+
 
 end Matching
 end SteinerEPPA

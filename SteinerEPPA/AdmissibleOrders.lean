@@ -38,34 +38,12 @@ theorem witness_of_equivariant_extension {β : Type} (N : System β) (e : α →
     (hM : M.Complete) (hW : M.IsCoherentWitness N e ext)
     (w : Nat) (hCam : N.HasEquivariantExtensionOfOrder w) :
     M.CompleteCoherentEPPAOfOrder w := by
-  obtain ⟨hfin,hinj,hedge,_,hauto,hon,hcoh,hcongr⟩ := hW
   obtain ⟨γ,P,j,s,hord,hcP,hj,hjedge,hson,hscomp⟩ := hCam
-  let g (D E : M.ClosedCode) (p : M.PartialAuto D E) : N.Automorphism :=
-    ⟨ext D E p,hauto D E p⟩
-  let ex (D E : M.ClosedCode) (p : M.PartialAuto D E) : Permutation γ :=
-    (s (g D E p)).toPermutation
-  have hE (x y z : α) : P.edge (j (e x)) (j (e y)) (j (e z)) ↔ M.edge x y z :=
-    (hjedge (e x) (e y) (e z)).trans (hedge x y z)
-  have he : Function.Injective (j ∘ e) := fun _ _ h => hinj (hj h)
-  have hord' := hord
-  obtain ⟨L,_,hL,_⟩ := hord'
-  have hfinP : ∃ L : List γ, ∀ b, b ∈ L := ⟨L,hL⟩
-  refine ⟨γ,P,j ∘ e,ex,hord,hcP,hfinP,he,hE,M.complete_image_closed P (j ∘ e) hM hE,?_,?_,?_,?_⟩
-  · intro D E p x y z
-    exact (s (g D E p)).edge_iff x y z
-  · intro D E p x hx
-    change (s (g D E p)).forward (j (e x)) = j (e (p.forward x))
-    rw [hson,show (g D E p).forward (e x) = e (p.forward x) from hon D E p x hx]
-  · intro D E H p q x
-    have heq : g D H (q.comp p) = (g E H q).comp (g D E p) :=
-      Automorphism.ext _ _ (hcoh D E H p q)
-    change (s (g D H (q.comp p))).forward x = (s (g E H q)).forward ((s (g D E p)).forward x)
-    rw [heq,hscomp]
-    rfl
-  · intro D E p q h b
-    have heq : g D E p = g D E q := Automorphism.ext _ _ (hcongr D E p q h)
-    change (s (g D E p)).forward b = (s (g D E q)).forward b
-    rw [heq]
+  have hfinP : ∃ L : List γ, ∀ b, b ∈ L := by
+    obtain ⟨L,_,hL,_⟩ := hord
+    exact ⟨L,hL⟩
+  obtain ⟨ex,hW'⟩ := M.witness_transport N P e j ext hM hW s hfinP hj hjedge hson hscomp
+  exact ⟨γ,P,j ∘ e,ex,hord,hcP,hW'⟩
 
 /-- Section 5's all-admissible-orders consequence. The only external
 hypothesis is the order-sensitive Cameron theorem, stated explicitly. -/

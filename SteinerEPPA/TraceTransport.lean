@@ -15,6 +15,22 @@ namespace PartialAuto
 
 variable {M} {D E H : M.ClosedCode}
 
+/-- Any isomorphism of the two closed subtypes is represented by a
+native partial automorphism; no assumption on points outside the
+subtypes is imposed. -/
+def ofSubtype
+    (f : {x // D.val x = true} → {x // E.val x = true})
+    (g : {x // E.val x = true} → {x // D.val x = true})
+    (hl : ∀ x, g (f x) = x) (hr : ∀ x, f (g x) = x)
+    (he : ∀ a b c, M.edge (f a).val (f b).val (f c).val ↔ M.edge a.val b.val c.val) :
+    M.PartialAuto D E where
+  toPartialMap := Matching.PartialMap.ofSubtype f g hl hr
+  edge_iff := by
+    intro a b c ha hb hc
+    simpa only [Matching.PartialMap.ofSubtype_on f g hl hr _ ha,
+      Matching.PartialMap.ofSubtype_on f g hl hr _ hb,
+      Matching.PartialMap.ofSubtype_on f g hl hr _ hc] using he ⟨a,ha⟩ ⟨b,hb⟩ ⟨c,hc⟩
+
 def symm (p : M.PartialAuto D E) : M.PartialAuto E D where
   toPartialMap := p.toPartialMap.symm
   edge_iff := by
