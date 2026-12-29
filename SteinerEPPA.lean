@@ -17,3 +17,6 @@ import SteinerEPPA.SupportMatching
 import SteinerEPPA.FamilyAutomorphism
 import SteinerEPPA.SteinerWitness
 import SteinerEPPA.Completion
+import SteinerEPPA.Pasch
+import SteinerEPPA.Cameron
+import SteinerEPPA.Bounds
