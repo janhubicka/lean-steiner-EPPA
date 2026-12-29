@@ -20,3 +20,6 @@ import SteinerEPPA.Completion
 import SteinerEPPA.Pasch
 import SteinerEPPA.Cameron
 import SteinerEPPA.Bounds
+import SteinerEPPA.ListBounds
+import SteinerEPPA.WitnessBounds
+import SteinerEPPA.UnionTags
