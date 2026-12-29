@@ -1,0 +1,6 @@
+name = "steiner-eppa-lean"
+version = "0.1.0"
+defaultTargets = ["SteinerEPPA"]
+
+[[lean_lib]]
+name = "SteinerEPPA"
