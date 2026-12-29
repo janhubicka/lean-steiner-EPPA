@@ -5,7 +5,7 @@ Lean 4 formalization accompanying Sofia Brenner and Jan Hubička's
 
 **[Mathematical guide and validation scope](docs/FORMALIZATION.md)** ·
 [Manuscript-marker crosswalk](docs/manuscript-markers.json) ·
-[Wiki source](docs/wiki/README.md) ·
+[Public wiki](https://github.com/janhubicka/lean-steiner-EPPA/wiki) ·
 [Software citation](CITATION.cff) · [Release checklist](docs/RELEASE_CHECKLIST.md)
 
 The two qualitative coherent EPPA theorems are kernel-checked without
@@ -51,8 +51,9 @@ For the current release candidate, the clean local build, 1,545 visible
 project constants, 295 named checks, 29 manuscript markers (55 distinct
 declarations), 12 regression tests, and replay of all 37 project modules
 passed. The 271 inaccessible generated constants are reported separately.
-The full fresh replay and exact-revision CI status are tracked in the
-[release checklist](docs/RELEASE_CHECKLIST.md).
+The complete fresh replay passed both locally and in [GitHub Actions](https://github.com/janhubicka/lean-steiner-EPPA/actions/runs/52618877601)
+for the manuscript's pinned revision `46582f48d677edb51d9e9c0c5888d8ce1cef10d6`.
+See the [release checklist](docs/RELEASE_CHECKLIST.md) for the audit record.
 
 ## AI disclosure and citation
 

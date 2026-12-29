@@ -1,8 +1,8 @@
 # Wiki source
 
-These pages are the canonical Markdown sources for the planned public GitHub
-wiki. They are maintained in the software repository, reviewed with the Lean
-code, and can be read here before the wiki is enabled.
+These pages are the canonical Markdown sources for the [public GitHub
+wiki](https://github.com/janhubicka/lean-steiner-EPPA/wiki). They are maintained in the software repository, reviewed with the Lean
+code, and can also be read here.
 
 - [Home](Home.md)
 - [Mathematical statements](Mathematical-statements.md)
@@ -12,9 +12,8 @@ code, and can be read here before the wiki is enabled.
 
 ## Publication
 
-After the author makes the repository public and enables its GitHub wiki,
-initialize the wiki by creating its Home page if necessary. Clone the wiki
-repository and copy the reviewed pages from a verified software checkout:
+The wiki is now initialized and published. To update the reviewed pages
+from a verified software checkout, clone the wiki repository:
 
 ```sh
 git clone https://github.com/janhubicka/lean-steiner-EPPA.wiki.git /tmp/steiner-eppa-wiki
