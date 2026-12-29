@@ -15,35 +15,37 @@ This is a release candidate checklist, not a record of publication.
       55 declarations, and 12 audit regression tests.
 - [x] Independent kernel replay of all 37 project modules, including their
       private data parts, against their imported environments.
-- [ ] Complete the final strict audit including a fresh replay of the entire
-      imported environment (including Lean's standard library).
+- [x] Complete the final strict audit including a fresh replay of the entire
+      imported environment (including Lean's standard library); passed both
+      locally and in GitHub Actions.
 - [x] Prepare standalone wiki pages and publication instructions.
-- [ ] Make the repository publicly accessible if approved by the author.
-- [ ] Publish the prepared wiki after public access is enabled.
-- [ ] Verify a successful exact-commit GitHub Actions run and archive its logs.
+- [x] Make the repository publicly accessible with author approval.
+- [x] Publish the [prepared wiki](https://github.com/janhubicka/lean-steiner-EPPA/wiki)
+      and verify its rendered pages.
+- [x] Verify a successful [exact-commit GitHub Actions run](https://github.com/janhubicka/lean-steiner-EPPA/actions/runs/52618877601)
+      and retain the audit artifact attached to that run.
 - [ ] Create the intended `arxiv-v1` tag/release only after author approval;
       use the actual manuscript arXiv identifier once assigned.
 
-The current working-repository CI runs have failed before any recorded build
-step; they are not evidence of a Lean proof failure. Local audit evidence is
-recorded independently. Do not describe the release as CI-verified until the
-exact revision has passed.
+## Verified revision
+
+The manuscript pins `46582f48d677edb51d9e9c0c5888d8ce1cef10d6`.
+[GitHub Actions run 52618877601, attempt 2](https://github.com/janhubicka/lean-steiner-EPPA/actions/runs/52618877601), completed on 29 December 2026,
+reported `STRICT RELEASE AUDIT PASSED` for exactly that revision. The audit
+artifact contains the build, axiom inventory, named checks, per-module and
+fresh-environment replay logs. Its artifact ID is 18191791490.
+The independent local fresh kernel replay also passed. All subsequent
+documentation-only edits preserve the audited Lean declarations.
 
 ## Manuscript
 
 Keep Sofia's proofread text unchanged. The source is in the separate manuscript
-repository. The unobtrusive margin links remain the working-draft default;
-to generate a review-free PDF after resolving the author-only acknowledgement
-TODO, compile with the existing `SteinerPlain` switch:
-
-```sh
-pdflatex -interaction=nonstopmode -halt-on-error -jobname=steiner-parity '\def\SteinerPlain{}\input{steiner-parity.tex}'
-pdflatex -interaction=nonstopmode -halt-on-error -jobname=steiner-parity '\def\SteinerPlain{}\input{steiner-parity.tex}'
-```
-
-For direct arXiv compilation without command-line macros, the submission copy
-can select `\ValidationMarkersOff` in the preamble. The marker crosswalk can
-be checked on the actual source before packaging:
+repository. The authors have chosen to retain validation markers. The
+acknowledgements TODO has been resolved, with the Czech Science Foundation
+and DYNASNET grants recorded. Keep the working comments in the manuscript;
+prepare a separate submission copy when authorized. The marker crosswalk can
+be checked on the actual source before packaging, from a checkout of the
+exact manuscript-pinned revision:
 
 ```sh
 python3 scripts/check_release.py --inventory .lake/steiner-eppa-audit/project-axioms.log --manuscript /path/to/steiner-parity.tex --expected-revision "$(git rev-parse HEAD)"

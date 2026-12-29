@@ -36,7 +36,10 @@ in the checked transitive dependencies.
 Inaccessible generated names are explicitly reported rather than counted as
 directly audited. The axiom audit is not a claim that every manuscript sentence
 has a separate theorem. The current [release checklist](https://github.com/janhubicka/lean-steiner-EPPA/blob/main/docs/RELEASE_CHECKLIST.md)
-distinguishes completed local checks from pending full replay and CI checks.
+records the completed checks. The manuscript's pinned revision
+`46582f48d677edb51d9e9c0c5888d8ce1cef10d6` passed the entire
+strict gate in [GitHub Actions](https://github.com/janhubicka/lean-steiner-EPPA/actions/runs/52618877601), including the fresh replay of all
+imported constants. A separate local fresh replay passed as well.
 Do not infer a passed strict release audit from a passed build alone.
 
 ## Check the actual manuscript
