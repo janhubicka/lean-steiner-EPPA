@@ -14,11 +14,11 @@ audit = Path('.lake/steiner-eppa-audit/axioms.log').read_text()
 assert not re.search(r'\bwarning:', build, re.I), 'Build warning'
 assert 'sorryAx' not in audit, 'Unproved declaration in the audit'
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-lines = [line for line in audit.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-assert len(lines) == 165, f'Expected 165 audited declarations, got {len(lines)}'
-for line in lines:
-    if 'depends on axioms:' in line:
-        names = {x.strip() for x in line.split('[', 1)[1].split(']', 1)[0].split(',') if x.strip()}
-        assert names <= allowed, f'Unexpected axioms {names - allowed}: {line}'
-print('All 165 named declarations passed the axiom audit.')
+# Lean may wrap a long list of axioms over several lines.
+checks = re.findall(r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$", audit, re.M)
+assert len(checks) == 226, f'Expected 226 audited declarations, got {len(checks)}'
+for name, axioms in checks:
+    names = {x.strip() for x in axioms.split(',') if x.strip()}
+    assert names <= allowed, f'Unexpected axioms {names - allowed}: {name}'
+print('All 226 named declarations passed the axiom audit.')
 PY

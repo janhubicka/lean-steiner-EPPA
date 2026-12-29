@@ -25,3 +25,9 @@ import SteinerEPPA.WitnessBounds
 import SteinerEPPA.UnionTags
 import SteinerEPPA.CodeAction
 import SteinerEPPA.SizeArithmetic
+import SteinerEPPA.FibreProduct
+import SteinerEPPA.TaggedProduct
+import SteinerEPPA.TaggedPasch
+import SteinerEPPA.TaggedAction
+import SteinerEPPA.SmallCompletion
+import SteinerEPPA.Cardinality
