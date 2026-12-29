@@ -2,3 +2,12 @@ import SteinerEPPA.Basic
 import SteinerEPPA.Supports
 import SteinerEPPA.Family
 import SteinerEPPA.Coherence
+import SteinerEPPA.Balance
+import SteinerEPPA.FiniteSets
+import SteinerEPPA.Parity
+import SteinerEPPA.Relabel
+import SteinerEPPA.Ordinary
+import SteinerEPPA.Uniform
+import SteinerEPPA.Matching
+import SteinerEPPA.UniformEPPA
+import SteinerEPPA.TraceCounts
