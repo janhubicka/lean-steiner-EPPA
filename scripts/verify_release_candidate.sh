@@ -15,10 +15,10 @@ assert not re.search(r'\bwarning:', build, re.I), 'Build warning'
 assert 'sorryAx' not in audit, 'Unproved declaration in the audit'
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 lines = [line for line in audit.splitlines() if 'depends on axioms:' in line or 'does not depend on any axioms' in line]
-assert len(lines) == 42, f'Expected 42 audited declarations, got {len(lines)}'
+assert len(lines) == 82, f'Expected 82 audited declarations, got {len(lines)}'
 for line in lines:
     if 'depends on axioms:' in line:
         names = {x.strip() for x in line.split('[', 1)[1].split(']', 1)[0].split(',') if x.strip()}
         assert names <= allowed, f'Unexpected axioms {names - allowed}: {line}'
-print('All 42 named declarations passed the axiom audit.')
+print('All 82 named declarations passed the axiom audit.')
 PY

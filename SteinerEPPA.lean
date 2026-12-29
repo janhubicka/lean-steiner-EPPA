@@ -11,3 +11,9 @@ import SteinerEPPA.Uniform
 import SteinerEPPA.Matching
 import SteinerEPPA.UniformEPPA
 import SteinerEPPA.TraceCounts
+import SteinerEPPA.TraceTransport
+import SteinerEPPA.TraceMatching
+import SteinerEPPA.SupportMatching
+import SteinerEPPA.FamilyAutomorphism
+import SteinerEPPA.SteinerWitness
+import SteinerEPPA.Completion
