@@ -33,3 +33,4 @@ import SteinerEPPA.SmallCompletion
 import SteinerEPPA.Cardinality
 import SteinerEPPA.ValuationCount
 import SteinerEPPA.AdmissibleOrders
+import SteinerEPPA.CameronOrders
