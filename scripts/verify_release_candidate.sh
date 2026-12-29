@@ -16,9 +16,9 @@ assert 'sorryAx' not in audit, 'Unproved declaration in the audit'
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 # Lean may wrap a long list of axioms over several lines.
 checks = re.findall(r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)\s*$", audit, re.M)
-assert len(checks) == 226, f'Expected 226 audited declarations, got {len(checks)}'
+assert len(checks) == 255, f'Expected 255 audited declarations, got {len(checks)}'
 for name, axioms in checks:
     names = {x.strip() for x in axioms.split(',') if x.strip()}
     assert names <= allowed, f'Unexpected axioms {names - allowed}: {name}'
-print('All 226 named declarations passed the axiom audit.')
+print('All 255 named declarations passed the axiom audit.')
 PY

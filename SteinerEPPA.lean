@@ -31,3 +31,5 @@ import SteinerEPPA.TaggedPasch
 import SteinerEPPA.TaggedAction
 import SteinerEPPA.SmallCompletion
 import SteinerEPPA.Cardinality
+import SteinerEPPA.ValuationCount
+import SteinerEPPA.AdmissibleOrders
