@@ -1,0 +1,52 @@
+name: Publish reviewed wiki
+
+on:
+  push:
+    branches: [publish-wiki]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish reviewed pages to the initialized wiki
+        env:
+          WIKI_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          wiki="$RUNNER_TEMP/steiner-eppa-wiki"
+          askpass="$RUNNER_TEMP/wiki-askpass"
+          trap 'rm -f "$askpass"' EXIT
+          cat >"$askpass" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' 'x-access-token' ;;
+            *Password*) printf '%s\n' "$WIKI_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          EOF
+          chmod 700 "$askpass"
+          export GIT_ASKPASS="$askpass"
+          git clone "https://github.com/${GITHUB_REPOSITORY}.wiki.git" "$wiki"
+          pages=(Home Mathematical-statements Proof-architecture Validation-markers Reproducing-the-verification _Sidebar)
+          for page in "${pages[@]}"; do
+            cp "docs/wiki/$page.md" "$wiki/$page.md"
+            git -C "$wiki" add -- "$page.md"
+          done
+          git -C "$wiki" diff --cached --stat
+          if git -C "$wiki" diff --cached --quiet; then
+            echo "Wiki is already current"
+          else
+            git -C "$wiki" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish reviewed Steiner EPPA wiki'
+            git -C "$wiki" push origin HEAD
+          fi
+          echo "Wiki revision: $(git -C "$wiki" rev-parse HEAD)"
